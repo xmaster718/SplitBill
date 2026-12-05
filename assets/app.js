@@ -27,3 +27,30 @@
     if (t - start < 3500) requestAnimationFrame(frame); else c.remove();
   })(start);
 })();
+
+// Smoothly rearrange dashboard group cards when a layout preset is selected.
+(function () {
+  const grid = document.querySelector('.group-layout');
+  const choices = [...document.querySelectorAll('[data-layout-choice]')];
+  if (!grid || !choices.length) return;
+
+  const setLayout = value => {
+    const update = () => {
+      grid.dataset.layout = value;
+      choices.forEach(button => {
+        const active = button.dataset.layoutChoice === value;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      try { localStorage.setItem('splitbill-group-layout', value); } catch (_) { /* Storage may be disabled. */ }
+    };
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(update);
+    } else update();
+  };
+
+  let saved = '';
+  try { saved = localStorage.getItem('splitbill-group-layout') || ''; } catch (_) { /* Storage may be disabled. */ }
+  if (/^[1-4]$/.test(saved)) setLayout(saved);
+  choices.forEach(button => button.addEventListener('click', () => setLayout(button.dataset.layoutChoice)));
+})();
