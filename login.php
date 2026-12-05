@@ -3,14 +3,18 @@ require __DIR__ . '/includes/bootstrap.php';
 if (current_user()) redirect('dashboard.php');
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_verify();
-    $u = check_credentials((string)($_POST['email'] ?? ''), (string)($_POST['password'] ?? ''));
-    if ($u) {
-        session_regenerate_id(true);
-        $_SESSION['uid'] = (int)$u['id'];
-        app_log('info', 'login user=' . $u['id']);
-        redirect('dashboard.php');
+    try {
+        $u = check_credentials((string)($_POST['email'] ?? ''), (string)($_POST['password'] ?? ''));
+        if ($u) {
+            session_regenerate_id(true);
+            $_SESSION['uid'] = (int)$u['id'];
+            app_log('info', 'login user=' . $u['id']);
+            redirect('dashboard.php');
+        }
+        flash('error', 'Неверный email или пароль.');
+    } catch (AppException $ex) {
+        flash('error', $ex->getMessage());
     }
-    flash('error', 'Неверный email или пароль.');
 }
 render_header('Вход');
 ?>
