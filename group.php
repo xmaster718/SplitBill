@@ -83,7 +83,7 @@ render_header($g['name'], $u);
   </div>
   <div class="banner-actions">
     <a class="btn" href="<?= e(url('expense_add.php?group_id=' . $gid)) ?>">+ Добавить расход</a>
-    <a class="btn soft" href="<?= e(url('stats.php?group=' . $gid)) ?>">📊 Статистика группы</a>
+    <a class="btn soft" href="<?= e(url('stats.php?group=' . $gid)) ?>">Статистика группы <span class="arrow-mark" aria-hidden="true">↗</span></a>
   </div>
 </section>
 

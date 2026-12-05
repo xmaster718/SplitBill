@@ -54,13 +54,13 @@ render_header('Статистика', $u);
 <?php else: ?>
 
 <div class="tiles">
-  <div class="tile"><span class="ico mint">🧾</span><div><div class="tl">Моя доля расходов</div><div class="tv"><?= e(fmt_money($t['share'], $cur)) ?></div>
+  <div class="tile"><span class="ico mint">Д</span><div><div class="tl">Моя доля расходов</div><div class="tv"><?= e(fmt_money($t['share'], $cur)) ?></div>
     <div class="ts">≈ <?= e(fmt_money($t['avg_day'], $cur)) ?> в день</div></div></div>
-  <div class="tile"><span class="ico lav">💳</span><div><div class="tl">Заплатил(а) из своего кармана</div><div class="tv"><?= e(fmt_money($t['paid'], $cur)) ?></div>
+  <div class="tile"><span class="ico lav">З</span><div><div class="tl">Заплатил(а) из своего кармана</div><div class="tv"><?= e(fmt_money($t['paid'], $cur)) ?></div>
     <div class="ts"><?= $t['paid'] >= $t['share'] ? 'за друзей: ' . e(fmt_money($t['paid'] - $t['share'], $cur)) : 'друзья платили за вас' ?></div></div></div>
-  <div class="tile"><span class="ico amber">🪙</span><div><div class="tl">Мне вернули</div><div class="tv"><?= e(fmt_money($t['received'], $cur)) ?></div>
+  <div class="tile"><span class="ico amber">В</span><div><div class="tl">Мне вернули</div><div class="tv"><?= e(fmt_money($t['received'], $cur)) ?></div>
     <div class="ts">переводами от друзей</div></div></div>
-  <div class="tile"><span class="ico peach">💸</span><div><div class="tl">Я перевёл(а) друзьям</div><div class="tv"><?= e(fmt_money($t['sent'], $cur)) ?></div>
+  <div class="tile"><span class="ico peach">П</span><div><div class="tl">Я перевёл(а) друзьям</div><div class="tv"><?= e(fmt_money($t['sent'], $cur)) ?></div>
     <div class="ts">в счёт моих частей</div></div></div>
 </div>
 

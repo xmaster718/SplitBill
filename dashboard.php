@@ -35,7 +35,7 @@ render_header('Мои группы', $u);
     <h1>Привет, <?= e($u['name']) ?>!</h1>
     <p class="muted">Вот как обстоят дела в ваших компаниях.</p>
   </div>
-  <div class="banner-actions"><a class="btn" href="#new">+ Новая группа</a><a class="btn soft" href="<?= e(url('stats.php')) ?>">📊 Статистика</a></div>
+  <div class="banner-actions"><a class="btn" href="#new">+ Новая группа</a><a class="btn soft" href="<?= e(url('stats.php')) ?>">Статистика <span class="arrow-mark" aria-hidden="true">↗</span></a></div>
 </section>
 
 <?php if ($groups): ?>
@@ -47,9 +47,9 @@ render_header('Мои группы', $u);
   <button type="button" class="layout-choice" data-layout-choice="4" aria-pressed="false">Коллаж</button>
 </div>
 <div class="tiles">
-  <div class="tile"><span class="ico mint">💚</span><div><div class="tl">Вам вернут</div><div class="tv"><?= e(fmt_money($owed, $cur)) ?></div></div></div>
-  <div class="tile"><span class="ico peach">🧡</span><div><div class="tl">Вы скидываетесь</div><div class="tv"><?= e(fmt_money($owe, $cur)) ?></div></div></div>
-  <div class="tile"><span class="ico lav">🗓️</span><div><div class="tl">Моя доля за этот месяц</div><div class="tv"><?= e(fmt_money($month, $cur)) ?></div></div></div>
+  <div class="tile"><span class="ico mint">+</span><div><div class="tl">Вам вернут</div><div class="tv"><?= e(fmt_money($owed, $cur)) ?></div></div></div>
+  <div class="tile"><span class="ico peach">−</span><div><div class="tl">Вы скидываетесь</div><div class="tv"><?= e(fmt_money($owe, $cur)) ?></div></div></div>
+  <div class="tile"><span class="ico lav">30</span><div><div class="tl">Моя доля за этот месяц</div><div class="tv"><?= e(fmt_money($month, $cur)) ?></div></div></div>
 </div>
 <div class="grid group-layout" data-layout="1">
 <?php foreach ($groups as $g):

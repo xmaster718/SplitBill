@@ -258,3 +258,5 @@ main{view-transition-name:page-content}
 .av{font:800 .9rem/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.03em;color:#24563a;border:1px solid rgba(27,75,43,.09)}
 .av.sm{font-size:.72rem}.av.lg{font-size:1.15rem}
 .cat-ico{font-size:.66rem;font-weight:850;letter-spacing:-.04em;color:#26392c}.cat-ico.sm{font-size:.58rem}
+.feature-mark{display:inline-grid;place-items:center;width:42px;height:42px;margin-bottom:18px;border-radius:14px;background:rgba(255,255,255,.72);color:var(--brand-d);font-size:.72rem;font-weight:850;letter-spacing:.06em}
+.card h3{display:flex;align-items:center;gap:10px}.feature-mark{flex:none}.arrow-mark{display:inline-block;margin-left:3px;font-size:.85em;transition:transform .2s}.btn:hover .arrow-mark{transform:translate(2px,-2px)}
