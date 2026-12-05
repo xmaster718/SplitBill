@@ -234,3 +234,11 @@ input:focus,select:focus,textarea:focus{border-color:#55b678;box-shadow:0 0 0 4p
 .btn:hover,button:hover{box-shadow:0 8px 20px rgba(20,118,59,.22)}
 .btn.soft,button.soft{background:#e8efea;color:#28563b}.btn.soft:hover,button.soft:hover{background:#dce9df}
 .flash{border:1px solid rgba(0,0,0,.04)}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:page-out .16s ease both}
+::view-transition-new(root){animation:page-in .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes page-out{to{opacity:0;transform:translateY(-5px)}}
+@keyframes page-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+main{view-transition-name:page-content}
+::view-transition-old(page-content){animation:page-out .14s ease both}
+::view-transition-new(page-content){animation:page-in .34s cubic-bezier(.2,.8,.2,1) both}
