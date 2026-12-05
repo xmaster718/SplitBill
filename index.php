@@ -13,9 +13,9 @@ render_header('Главная');
   </div>
   <div class="mock" aria-hidden="true">
     <strong>Поездка на Кольсай</strong>
-    <div class="list-row"><span class="person"><?= avatar(1, 'sm') ?>Алия</span><span class="pill mint">Вернут: 24 999 ₸</span></div>
-    <div class="list-row"><span class="person"><?= avatar(0, 'sm') ?>Данияр</span><span class="pill peach">Ваша часть: 6 000 ₸</span></div>
-    <div class="list-row"><span class="person"><?= avatar(3, 'sm') ?>Айдар</span><span class="pill plain">В расчёте</span></div>
+    <div class="list-row"><span class="person"><?= avatar(1, 'sm') ?>Алдияр</span><span class="pill mint">Вернут: 24 999 ₸</span></div>
+    <div class="list-row"><span class="person"><?= avatar(0, 'sm') ?>Асия</span><span class="pill peach">Ваша часть: 6 000 ₸</span></div>
+    <div class="list-row"><span class="person"><?= avatar(3, 'sm') ?>Диас</span><span class="pill plain">В расчёте</span></div>
   </div>
 </section>
 <div class="grid">
