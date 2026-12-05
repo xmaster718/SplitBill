@@ -1,0 +1,14 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: splitbill
+    metrics_path: /metrics.php
+    authorization:
+      credentials: splitbill-metrics   # должен совпадать с METRICS_TOKEN у сервиса web
+    static_configs:
+      - targets: ['web:80']
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']

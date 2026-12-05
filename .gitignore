@@ -1,11 +1,10 @@
-# Секреты и локальные настройки — никогда не коммитим
+# журналы содержат email из неудачных входов — не публиковать
+logs/*.log
+# локальные настройки и секреты
+config/config.local.php
 .env
-public/api/config.local.php
-
-# Мусор
-node_modules/
-*.log
-.DS_Store
-Thumbs.db
-.vscode/
+# редакторы / ОС
 .idea/
+.vscode/
+Thumbs.db
+.DS_Store

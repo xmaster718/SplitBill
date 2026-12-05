@@ -1,0 +1,7 @@
+RewriteEngine On
+# Передаём заголовок Authorization в PHP (нужно для XAMPP/CGI)
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%1]
+# /api/groups/1 -> index.php?route=groups/1
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*)$ index.php?route=$1 [QSA,L]

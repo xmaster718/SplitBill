@@ -1,49 +1,26 @@
 <?php
-
-require_once __DIR__ . "/auth.php";
-
-$user = current_user();
-
-$result = $conn->query("SELECT COUNT(*) AS total FROM users");
-$row = $result->fetch_assoc();
-
+require __DIR__ . '/includes/bootstrap.php';
+if (current_user()) redirect('dashboard.php');
+render_header('Главная');
 ?>
-
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SplitBill</title>
-</head>
-<body>
-
-    <h1>SplitBill</h1>
-
-    <?php if ($user !== null): ?>
-        <p>
-            Здравствуйте, <?= htmlspecialchars($user["username"], ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8") ?>.
-            <a href="profile.php">Мой профиль</a>
-        </p>
-        <form method="post" action="logout.php">
-            <input
-                type="hidden"
-                name="logout_token"
-                value="<?= htmlspecialchars($_SESSION["logout_token"], ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8") ?>"
-            >
-            <button type="submit">Выйти</button>
-        </form>
-    <?php else: ?>
-        <p>
-            <a href="register.php">Зарегистрироваться</a>
-            |
-            <a href="login.php">Войти</a>
-        </p>
-    <?php endif; ?>
-
-    <p>
-        Пользователей в системе: <?php echo $row["total"]; ?>
-    </p>
-
-</body>
-</html>
+<section class="hero hero-grid">
+  <div>
+    <p class="eyebrow">Общие расходы без напряжения</p>
+    <h1>Скидываемся легко — без неловких разговоров</h1>
+    <p>Заведите группу, записывайте траты, а SplitBill подскажет, кто кому скидывается, и покажет, куда уходят деньги.</p>
+    <p><a class="btn" href="<?= e(url('register.php')) ?>">Начать бесплатно</a>
+       <a class="btn soft" href="<?= e(url('login.php')) ?>">У меня уже есть аккаунт</a></p>
+  </div>
+  <div class="mock" aria-hidden="true">
+    <strong>Поездка на Кольсай</strong>
+    <div class="list-row"><span class="person"><?= avatar(1, 'sm') ?>Алия</span><span class="pill mint">Вернут: 24 999 ₸</span></div>
+    <div class="list-row"><span class="person"><?= avatar(0, 'sm') ?>Данияр</span><span class="pill peach">Ваша часть: 6 000 ₸</span></div>
+    <div class="list-row"><span class="person"><?= avatar(3, 'sm') ?>Айдар</span><span class="pill plain">В расчёте</span></div>
+  </div>
+</section>
+<div class="grid">
+  <div class="card mint"><h3>🧩 Группы для любых случаев</h3><p>Поездка, квартира, день рождения — у каждого повода свои люди и свой счёт.</p></div>
+  <div class="card lav"><h3>🧾 Чек на аватарках</h3><p>Перетащите друзей на строчки чека — кто что ел, тот за то и скидывается.</p></div>
+  <div class="card peach"><h3>📊 Понятная статистика</h3><p>Когда, сколько и на что вы тратили — наглядные графики и категории.</p></div>
+</div>
+<?php render_footer();
