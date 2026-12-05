@@ -31,7 +31,9 @@ SplitBill/
 ├── sql/schema.sql           схема базы данных (8 таблиц)
 ├── tests/                   unit-, интеграционные и нагрузочные тесты
 ├── Dockerfile, docker-compose.yml
-└── .github/workflows/ci.yml автоматические проверки на GitHub
+├── monitoring/              метрики, Prometheus и панель Grafana
+├── docs/defense/             материалы финальной защиты
+└── .github/workflows/ci.yml проверки и условный CD на Render
 ```
 
 ## Запуск в XAMPP
@@ -41,4 +43,24 @@ SplitBill/
 3. Откройте `http://localhost/phpmyadmin` → **Создать БД** `splitbill`, сравнение `utf8mb4_unicode_ci` → выберите её → **Импорт** → файл `sql/schema.sql`.
 4. Если у MySQL есть пароль (в XAMPP по умолчанию его нет): скопируйте `public/api/config.local.example.php` в `config.local.php` и впишите данные.
 5. Откройте **http://localhost/SplitBill/index.php/**
+
+## Запуск проекта с мониторингом в Docker
+
+1. Скопируйте `.env.example` в `.env` и задайте свои пароли.
+2. Запустите `docker compose up --build -d`.
+3. Приложение откройте по адресу `http://localhost:8080`.
+4. Prometheus проверяйте на `http://localhost:9090/targets`, Grafana — на `http://localhost:3000`.
+5. Войдите в Grafana значениями `GRAFANA_ADMIN_USER` и `GRAFANA_ADMIN_PASSWORD` из `.env`. Дашборд **SplitBill: состояние сервиса** создаётся автоматически.
+
+Метрики доступны по адресу `http://localhost:8080/api/metrics.php`. Endpoint показывает доступность PHP и БД, число пользователей, групп и расходов, а также время сбора метрик. Он выдаёт только агрегированные значения. Порты Prometheus и Grafana опубликованы на `127.0.0.1` для локальной демонстрации.
+
+Остановить контейнеры можно командой `docker compose down`. Данные MySQL, Prometheus и Grafana сохраняются в Docker volumes.
+
+## CI/CD
+
+GitHub Actions запускает PHP- и JavaScript-проверки, unit- и integration-тесты, а затем собирает Docker-образ при push и pull request. После успешных проверок push в `main` дополнительно запускает Render deploy hook, если в настройках репозитория заданы переменная `RENDER_DEPLOY_ENABLED=true` и секрет `RENDER_DEPLOY_HOOK`. Создайте hook в настройках Render-сервиса и храните его только в GitHub Actions secrets.
+
+## Финальная защита
+
+Сценарий демонстрации, схема архитектуры и материалы недели 15 находятся в [`docs/defense/`](docs/defense/). Презентация проекта: [SplitBill_week15.pptx](docs/defense/SplitBill_week15.pptx).
 
