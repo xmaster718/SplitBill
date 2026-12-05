@@ -202,3 +202,20 @@ main>*{animation:rise .45s ease both}
 .cat-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;margin-right:6px;vertical-align:middle}
 @media (max-width:760px){.hero-grid{grid-template-columns:1fr}.mock{transform:none}.banner{padding:24px}}
 @media (prefers-reduced-motion:reduce){main>*,.chart .bar,.hbar-fill{animation:none}}
+
+/* SplitBill visual refresh: deep ink, warm surfaces and a crisp green accent. */
+:root{
+  --bg:#f5f6f3;--card:#fff;--ink:#191c1a;--muted:#737a75;
+  --mint:#e0f4e8;--mint-ink:#176b3a;--lav:#e9efeb;--lav-ink:#295a3d;
+  --peach:#fce9e1;--peach-ink:#984a31;--amber:#fff1cd;--coral:#22a457;
+  --line:#e5e9e5;--brand:#1e9b50;--brand-d:#14763b;
+  --r-card:22px;--r-field:14px;--shadow:0 12px 36px rgba(25,45,32,.07);
+}
+body{background:radial-gradient(900px 420px at 8% -5%,#e5f2e8 0,transparent 60%),radial-gradient(800px 380px at 100% 0,#f2eee3 0,transparent 55%),var(--bg);background-attachment:fixed}
+.btn,button{background:var(--brand);box-shadow:0 5px 14px rgba(30,155,80,.19)}
+.btn:hover,button:hover{background:var(--brand-d)}
+.hero .btn{margin:0 8px 8px 0}
+.eyebrow{color:var(--brand-d)}
+.banner{background:linear-gradient(120deg,#e4f2e7 0,#edf1ed 55%,#f6eddf 100%)}
+.card.mint{background:#e4f3e8}.card.lav{background:#edf1ed}.card.peach{background:#faece6}.card.amber{background:#fbf3dd}
+.pill.mint{background:#e0f4e8;color:#176b3a}.pill.peach{background:#fce9e1;color:#984a31}
