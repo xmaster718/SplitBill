@@ -13,7 +13,7 @@
 <meta name="robots" content="noindex">
 </head>
 <body>
-<div class="container">
+<div class="container wide">
   <header class="topbar">
     <a class="brand" href="groups.html"><span class="brand-mark"></span>SplitBill</a>
     <div class="right">
@@ -34,6 +34,17 @@
       </div>
     </div>
 
+    <div class="account-layout-head">
+      <span class="muted small">Вид счёта</span>
+      <div class="account-layout-controls" role="group" aria-label="Расположение разделов счёта">
+        <button class="layout-choice is-active" type="button" data-layout="1" aria-pressed="true">Обзор</button>
+        <button class="layout-choice" type="button" data-layout="2" aria-pressed="false">Баланс</button>
+        <button class="layout-choice" type="button" data-layout="3" aria-pressed="false">Расходы</button>
+        <button class="layout-choice" type="button" data-layout="4" aria-pressed="false">Участники</button>
+      </div>
+    </div>
+
+    <div class="layout-container account-layout grid-layout" data-grid="1">
     <section class="card">
       <div class="card-head"><h2>Баланс</h2><span class="muted small" id="balance-total"></span></div>
       <ul class="list" id="balances"></ul>
@@ -106,6 +117,7 @@
         <button class="btn btn-secondary" type="submit">Добавить</button>
       </form>
     </section>
+    </div>
 
     <p class="center hidden" id="danger-zone"><button class="link-btn danger" id="delete-group" type="button">Удалить группу</button></p>
   </main>
@@ -113,5 +125,6 @@
 <script src="js/motion.js"></script>
 <script src="js/common.js"></script>
 <script src="js/group.js"></script>
+<script type="module" src="js/account-layout.js"></script>
 </body>
 </html>
