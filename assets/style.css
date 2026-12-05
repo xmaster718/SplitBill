@@ -242,3 +242,6 @@ input:focus,select:focus,textarea:focus{border-color:#55b678;box-shadow:0 0 0 4p
 main{view-transition-name:page-content}
 ::view-transition-old(page-content){animation:page-out .14s ease both}
 ::view-transition-new(page-content){animation:page-in .34s cubic-bezier(.2,.8,.2,1) both}
+@media (max-width:760px){main{padding-inline:20px}.top{padding:12px 20px}.top nav{justify-content:flex-end}.banner{border-radius:24px}.tiles{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
+@media (max-width:520px){.top{align-items:flex-start;flex-direction:column}.top nav{justify-content:flex-start;width:100%}.top nav a{padding:7px 10px}.who{font-size:.88rem}.hero h1{font-size:2rem}.banner-actions{width:100%}.banner-actions .btn{flex:1;text-align:center}.grid{grid-template-columns:1fr}.narrow{margin:16px auto}.row>*{flex-basis:100%}.row .fit{flex-basis:auto}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root),::view-transition-old(page-content),::view-transition-new(page-content){animation:none}.card,a.card-link,.btn,button{transition:none!important}}
