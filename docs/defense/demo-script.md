@@ -25,8 +25,8 @@
 
 Для локального показа выполните:
 
-```sh
-cp .env.example .env
+```powershell
+Copy-Item .env.example .env
 # Задайте непустые уникальные значения паролей в .env
 docker compose up --build -d
 ```
