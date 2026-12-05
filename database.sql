@@ -4,7 +4,7 @@ CREATE DATABASE IF NOT EXISTS splitbill CHARACTER SET utf8mb4 COLLATE utf8mb4_un
 USE splitbill;
 
 SET FOREIGN_KEY_CHECKS = 0;
-DROP TABLE IF EXISTS friendships, settlements, expense_shares, expenses, group_members, expense_groups, users;
+DROP TABLE IF EXISTS login_attempts, friendships, settlements, expense_shares, expenses, group_members, expense_groups, users;
 SET FOREIGN_KEY_CHECKS = 1;
 
 CREATE TABLE users (
@@ -90,6 +90,15 @@ CREATE TABLE friendships (
   INDEX idx_addressee (addressee_id, status),
   FOREIGN KEY (requester_id) REFERENCES users(id) ON DELETE CASCADE,
   FOREIGN KEY (addressee_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- Неудачные попытки входа: после 5 ошибок за 15 минут вход по этому email блокируется
+CREATE TABLE login_attempts (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(190) NOT NULL,
+  ip VARCHAR(45) NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_email_time (email, created_at)
 ) ENGINE=InnoDB;
 
 -- ===== Демо-данные (пароль у всех: Demo1234) =====

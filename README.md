@@ -60,6 +60,14 @@ API: `GET /api/stats?group=&period=30|90|365|all&currency=` (суммы в ти�
 * API: `GET /users/search?q=`, `GET|POST /friends`, `GET /friends/requests`, `POST /friends/{id}/accept|decline`, `DELETE /friends/{id}`;
   `POST /groups/{id}/members` принимает `{"user_id":…}` (друг) или `{"email":…}`.
 
+## Защита от подбора пароля
+
+* Каждая неудачная попытка входа записывается в таблицу `login_attempts` (email, IP, время).
+* После **5** ошибок за **15 минут** вход по этому email блокируется: на сайте — сообщение, в API — `429 Too Many Requests`.
+* Успешный вход очищает счётчик. Параметры — `login_max_attempts` и `login_lock_minutes` в `config/config.php`
+  (или переменные окружения `LOGIN_MAX_ATTEMPTS`, `LOGIN_LOCK_MINUTES`).
+* Если база уже импортирована раньше, выполните `migration_login_attempts.sql` (добавит только эту таблицу).
+
 ## Как считаются долги
 
 * Суммы хранятся целыми числами в минимальных единицах (тиын) — без ошибок округления.
