@@ -105,14 +105,39 @@ function register_user(string $name, string $email, string $pass): int
     return $id;
 }
 
-/** Проверка логина/пароля. Возвращает строку пользователя или null. */
+/** Сколько неудачных входов по email за последние lock_minutes минут. */
+function failed_login_count(PDO $pdo, string $email): int
+{
+    $min = max(1, (int)($GLOBALS['config']['login_lock_minutes'] ?? 15));
+    $st = $pdo->prepare('SELECT COUNT(*) FROM login_attempts WHERE email=? AND created_at >= NOW() - INTERVAL ? MINUTE');
+    $st->execute([$email, $min]);
+    return (int)$st->fetchColumn();
+}
+
+/**
+ * Проверка логина/пароля. Возвращает строку пользователя или null.
+ * После login_max_attempts ошибок за login_lock_minutes бросает AppException(429).
+ */
 function check_credentials(string $email, string $pass): ?array
 {
-    $st = db()->prepare('SELECT * FROM users WHERE email=?');
-    $st->execute([strtolower(trim($email))]);
+    $pdo = db();
+    $email = strtolower(trim($email));
+    $max = max(1, (int)($GLOBALS['config']['login_max_attempts'] ?? 5));
+    $min = max(1, (int)($GLOBALS['config']['login_lock_minutes'] ?? 15));
+    if (failed_login_count($pdo, $email) >= $max) {
+        app_log('warning', 'login locked for ' . substr($email, 0, 60));
+        throw new AppException("Слишком много неудачных попыток. Попробуйте снова через $min мин.", 429);
+    }
+    $st = $pdo->prepare('SELECT * FROM users WHERE email=?');
+    $st->execute([$email]);
     $u = $st->fetch();
-    if ($u && $u['is_active'] && password_verify($pass, $u['password_hash'])) return $u;
-    app_log('warning', 'failed login for ' . substr(strtolower(trim($email)), 0, 60));
+    if ($u && $u['is_active'] && password_verify($pass, $u['password_hash'])) {
+        $pdo->prepare('DELETE FROM login_attempts WHERE email=?')->execute([$email]);
+        return $u;
+    }
+    $pdo->prepare('INSERT INTO login_attempts (email, ip) VALUES (?, ?)')
+        ->execute([substr($email, 0, 190), substr((string)($_SERVER['REMOTE_ADDR'] ?? ''), 0, 45)]);
+    app_log('warning', 'failed login for ' . substr($email, 0, 60));
     return null;
 }
 
