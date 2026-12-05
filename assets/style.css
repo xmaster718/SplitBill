@@ -255,3 +255,5 @@ main{view-transition-name:page-content}
 .group-layout[data-layout="4"]{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(160px,auto)}.group-layout[data-layout="4"] .card:nth-child(4n+1){grid-column:span 2}
 @media(max-width:760px){.group-layout[data-layout="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}.group-layout[data-layout="3"] .card:first-child{grid-row:auto}.group-layout[data-layout="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.group-layout,.group-layout[data-layout="3"],.group-layout[data-layout="4"]{grid-template-columns:1fr;grid-auto-rows:auto}.group-layout[data-layout="1"] .card:nth-child(1),.group-layout[data-layout="1"] .card:nth-child(2),.group-layout[data-layout="4"] .card:nth-child(4n+1){grid-row:auto;grid-column:auto}}
+.av{font:800 .9rem/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.03em;color:#24563a;border:1px solid rgba(27,75,43,.09)}
+.av.sm{font-size:.72rem}.av.lg{font-size:1.15rem}

@@ -15,7 +15,7 @@
   function avatar(m, size) {
     const s = document.createElement('span');
     s.className = 'av tone' + m.tone + (size ? ' ' + size : '');
-    s.textContent = m.emoji;
+    s.textContent = m.mark;
     s.setAttribute('aria-hidden', 'true');
     return s;
   }

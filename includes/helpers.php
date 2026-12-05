@@ -142,14 +142,12 @@ function check_credentials(string $email, string $pass): ?array
 }
 
 // ---------- аватары и тон текстов ----------
-const AVATAR_EMOJI = ['🦊', '🐼', '🐨', '🦁', '🐸', '🐙', '🦄', '🐯', '🐵', '🐰', '🐧', '🦉'];
-
-function avatar_emoji(int $id): string { return AVATAR_EMOJI[$id % count(AVATAR_EMOJI)]; }
+function avatar_mark(int $id): string { return strtoupper(base_convert((string)($id + 1), 10, 36)); }
 function avatar_tone(int $id): int { return $id % 6; }
 
 function avatar(int $id, string $size = ''): string
 {
-    return '<span class="av tone' . avatar_tone($id) . ($size ? ' ' . e($size) : '') . '" aria-hidden="true">' . avatar_emoji($id) . '</span>';
+    return '<span class="av tone' . avatar_tone($id) . ($size ? ' ' . e($size) : '') . '" aria-hidden="true">' . e(avatar_mark($id)) . '</span>';
 }
 
 /** Мягкая формулировка баланса: [css-класс, текст]. */

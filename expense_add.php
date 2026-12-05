@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$jsMembers = array_map(fn($m) => ['id' => (int)$m['id'], 'name' => $m['name'], 'emoji' => avatar_emoji((int)$m['id']), 'tone' => avatar_tone((int)$m['id'])], $members);
+$jsMembers = array_map(fn($m) => ['id' => (int)$m['id'], 'name' => $m['name'], 'mark' => avatar_mark((int)$m['id']), 'tone' => avatar_tone((int)$m['id'])], $members);
 $payer = (int)($_POST['payer_id'] ?? $uid);
 render_header('Новый расход', $u);
 ?>
