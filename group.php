@@ -124,7 +124,7 @@ render_header($g['name'], $u);
   <input type="hidden" name="id" value="<?= $gid ?>">
   <input type="search" name="q" value="<?= e($fq) ?>" placeholder="Найти расход или плательщика" aria-label="Поиск по расходам">
   <select name="cat" aria-label="Категория"><option value="">Все категории</option>
-    <?php foreach (CATEGORIES as $c): ?><option value="<?= e($c) ?>" <?= $fcat === $c ? 'selected' : '' ?>><?= e(category_emoji($c) . ' ' . $c) ?></option><?php endforeach; ?></select>
+    <?php foreach (CATEGORIES as $c): ?><option value="<?= e($c) ?>" <?= $fcat === $c ? 'selected' : '' ?>><?= e(category_mark($c) . ' ' . $c) ?></option><?php endforeach; ?></select>
   <button class="soft">Найти</button>
   <?php if ($fq !== '' || $fcat !== ''): ?><a class="btn soft" href="<?= e(url('group.php?id=' . $gid)) ?>">Сбросить</a><?php endif; ?>
 </form>
@@ -138,7 +138,7 @@ render_header($g['name'], $u);
   <?php foreach ($expenses as $x): ?>
   <tr>
     <td><?= e($x['expense_date']) ?></td>
-    <td><span class="cat-ico sm" style="background:<?= e(category_color($x['category'])) ?>33"><?= e(category_emoji($x['category'])) ?></span> <?= e($x['title']) ?> <span class="muted">· <?= e($x['category']) ?></span></td>
+    <td><span class="cat-ico sm" style="background:<?= e(category_color($x['category'])) ?>33"><?= e(category_mark($x['category'])) ?></span> <?= e($x['title']) ?> <span class="muted">· <?= e($x['category']) ?></span></td>
     <td><span class="person"><?= avatar((int)$x['payer_id'], 'sm') ?><?= e($x['payer_name']) ?></span></td>
     <td class="num"><?= e(fmt_money((int)$x['amount_cents'], $cur)) ?></td>
     <td class="num">

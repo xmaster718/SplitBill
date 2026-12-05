@@ -257,3 +257,4 @@ main{view-transition-name:page-content}
 @media(max-width:520px){.group-layout,.group-layout[data-layout="3"],.group-layout[data-layout="4"]{grid-template-columns:1fr;grid-auto-rows:auto}.group-layout[data-layout="1"] .card:nth-child(1),.group-layout[data-layout="1"] .card:nth-child(2),.group-layout[data-layout="4"] .card:nth-child(4n+1){grid-row:auto;grid-column:auto}}
 .av{font:800 .9rem/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.03em;color:#24563a;border:1px solid rgba(27,75,43,.09)}
 .av.sm{font-size:.72rem}.av.lg{font-size:1.15rem}
+.cat-ico{font-size:.66rem;font-weight:850;letter-spacing:-.04em;color:#26392c}.cat-ico.sm{font-size:.58rem}

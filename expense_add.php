@@ -72,7 +72,7 @@ render_header('Новый расход', $u);
   <div class="row">
     <div><label for="date">Дата</label><input id="date" type="date" name="expense_date" value="<?= e($_POST['expense_date'] ?? date('Y-m-d')) ?>" required></div>
     <div><label for="category">Категория</label>
-      <select id="category" name="category"><?php foreach (CATEGORIES as $c): ?><option value="<?= e($c) ?>" <?= ($_POST['category'] ?? '') === $c ? 'selected' : '' ?>><?= e(category_emoji($c) . ' ' . $c) ?></option><?php endforeach; ?></select></div>
+      <select id="category" name="category"><?php foreach (CATEGORIES as $c): ?><option value="<?= e($c) ?>" <?= ($_POST['category'] ?? '') === $c ? 'selected' : '' ?>><?= e(category_mark($c) . ' ' . $c) ?></option><?php endforeach; ?></select></div>
   </div>
 
   <label>Как делим?</label>

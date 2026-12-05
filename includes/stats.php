@@ -3,16 +3,16 @@ declare(strict_types=1);
 // Статистика пользователя: сколько, когда и на что потрачено/получено.
 
 const CATEGORY_META = [
-    'Еда'         => ['🍕', '#f2a58a'],
-    'Транспорт'   => ['🚕', '#8cc6f2'],
-    'Жильё'       => ['🏠', '#8f7df0'],
-    'Развлечения' => ['🎉', '#f5a3c7'],
-    'Покупки'     => ['🛍️', '#7fd1ae'],
-    'Другое'      => ['✨', '#ffd36b'],
+    'Еда'         => ['ЕД', '#f2a58a'],
+    'Транспорт'   => ['ТР', '#8cc6f2'],
+    'Жильё'       => ['ЖЛ', '#8f7df0'],
+    'Развлечения' => ['РА', '#f5a3c7'],
+    'Покупки'     => ['ПО', '#7fd1ae'],
+    'Другое'      => ['ДР', '#ffd36b'],
 ];
 const PALETTE = ['#8f7df0', '#f2a58a', '#7fd1ae', '#ffd36b', '#8cc6f2', '#f5a3c7'];
 
-function category_emoji(string $c): string { return CATEGORY_META[$c][0] ?? '✨'; }
+function category_mark(string $c): string { return CATEGORY_META[$c][0] ?? 'ДР'; }
 function category_color(string $c): string { return CATEGORY_META[$c][1] ?? '#ffd36b'; }
 
 function stats_periods(): array { return ['30' => '30 дней', '90' => '3 месяца', '365' => 'Год', 'all' => 'Всё время']; }

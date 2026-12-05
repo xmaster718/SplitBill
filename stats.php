@@ -97,7 +97,7 @@ render_header('Статистика', $u);
         <div class="cat-list">
           <?php foreach ($d['by_category'] as $r): $pc = $sum ? round($r['cents'] / $sum * 100) : 0; ?>
           <div class="cat-row">
-            <span class="cat-ico" style="background:<?= e(category_color($r['category'])) ?>33"><?= e(category_emoji($r['category'])) ?></span>
+            <span class="cat-ico" style="background:<?= e(category_color($r['category'])) ?>33"><?= e(category_mark($r['category'])) ?></span>
             <span class="cat-name"><?= e($r['category']) ?><small><?= e(fmt_money($r['cents'], $cur)) ?></small></span>
             <span class="pill plain"><?= $pc ?>%</span>
           </div>
@@ -151,7 +151,7 @@ render_header('Статистика', $u);
   <tr><th>Что</th><th>Группа</th><th>Дата</th><th class="num">Моя доля</th></tr>
   <?php foreach ($d['top'] as $r): ?>
   <tr>
-    <td><span class="cat-ico sm" style="background:<?= e(category_color($r['category'])) ?>33"><?= e(category_emoji($r['category'])) ?></span> <?= e($r['title']) ?></td>
+    <td><span class="cat-ico sm" style="background:<?= e(category_color($r['category'])) ?>33"><?= e(category_mark($r['category'])) ?></span> <?= e($r['title']) ?></td>
     <td><?= e($r['gname']) ?></td><td><?= e($r['expense_date']) ?></td>
     <td class="num"><?= e(fmt_money((int)$r['share_cents'], $cur)) ?></td>
   </tr>
