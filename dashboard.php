@@ -39,12 +39,19 @@ render_header('Мои группы', $u);
 </section>
 
 <?php if ($groups): ?>
+<div class="layout-toolbar" role="group" aria-label="Вариант расположения групп">
+  <span>Расположение</span>
+  <button type="button" class="layout-choice is-active" data-layout-choice="1" aria-pressed="true">Сетка</button>
+  <button type="button" class="layout-choice" data-layout-choice="2" aria-pressed="false">Список</button>
+  <button type="button" class="layout-choice" data-layout-choice="3" aria-pressed="false">Акцент</button>
+  <button type="button" class="layout-choice" data-layout-choice="4" aria-pressed="false">Коллаж</button>
+</div>
 <div class="tiles">
   <div class="tile"><span class="ico mint">💚</span><div><div class="tl">Вам вернут</div><div class="tv"><?= e(fmt_money($owed, $cur)) ?></div></div></div>
   <div class="tile"><span class="ico peach">🧡</span><div><div class="tl">Вы скидываетесь</div><div class="tv"><?= e(fmt_money($owe, $cur)) ?></div></div></div>
   <div class="tile"><span class="ico lav">🗓️</span><div><div class="tl">Моя доля за этот месяц</div><div class="tv"><?= e(fmt_money($month, $cur)) ?></div></div></div>
 </div>
-<div class="grid">
+<div class="grid group-layout" data-layout="1">
 <?php foreach ($groups as $g):
     [$cls, $txt] = balance_phrase($nets[$g['id']], $g['currency'], true); ?>
   <a class="card card-link <?= $tints[$g['id'] % 4] ?>" href="<?= e(url('group.php?id=' . $g['id'])) ?>">
