@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             case 'settle':
                 svc_add_settlement($pdo, $gid, $uid, (int)$_POST['from'], (int)$_POST['to'], (int)$_POST['amount']);
                 if (!simplify_debts(group_net($pdo, $gid))) {
-                    flash('success', 'Все в расчёте! Больше никто никому не скидывается 🎉');
+                    flash('success', 'Все в расчёте! Больше никто никому не скидывается.');
                     $_SESSION['confetti'] = 1;
                 } else {
                     flash('success', 'Спасибо! Перевод отмечен, баланс обновлён.');

@@ -231,7 +231,7 @@ function are_friends(PDO $pdo, int $a, int $b): bool
 
 function svc_friend_request(PDO $pdo, int $actor, int $target): string
 {
-    if ($actor === $target) throw new AppException('Себя в друзья добавлять не нужно 🙂');
+    if ($actor === $target) throw new AppException('Себя в друзья добавлять не нужно.');
     $st = $pdo->prepare('SELECT id FROM users WHERE id=? AND is_active=1');
     $st->execute([$target]);
     if (!$st->fetch()) throw new AppException('Пользователь не найден.', 404);
