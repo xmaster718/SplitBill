@@ -219,3 +219,7 @@ body{background:radial-gradient(900px 420px at 8% -5%,#e5f2e8 0,transparent 60%)
 .banner{background:linear-gradient(120deg,#e4f2e7 0,#edf1ed 55%,#f6eddf 100%)}
 .card.mint{background:#e4f3e8}.card.lav{background:#edf1ed}.card.peach{background:#faece6}.card.amber{background:#fbf3dd}
 .pill.mint{background:#e0f4e8;color:#176b3a}.pill.peach{background:#fce9e1;color:#984a31}
+.top{padding:14px max(5vw,calc((100vw - 1180px)/2));border-bottom:1px solid rgba(25,28,26,.06);background:rgba(245,246,243,.88)}
+.top nav a{transition:background .2s,color .2s,transform .2s}.top nav a:hover{background:#e5eee7;color:var(--brand-d);transform:translateY(-1px)}
+.brand .word span{background:linear-gradient(135deg,#1e9b50,#77bd83);-webkit-background-clip:text;background-clip:text}
+.who{border:1px solid var(--line);padding-right:16px}.top nav .btn.small{color:#fff}
