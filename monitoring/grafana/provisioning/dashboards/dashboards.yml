@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: SplitBill
+    orgId: 1
+    folder: SplitBill
+    type: file
+    disableDeletion: true
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards
