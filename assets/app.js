@@ -44,13 +44,64 @@
       });
       try { localStorage.setItem('splitbill-group-layout', value); } catch (_) { /* Storage may be disabled. */ }
     };
-    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.startViewTransition(update);
-    } else update();
+    const cards = [...grid.querySelectorAll('.card')];
+    const animate = !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      cards.every(card => typeof card.animate === 'function');
+    if (!animate || grid.dataset.layout === value) { update(); return; }
+
+    // Measure visible cards before cancelling any in-progress rearrangement.
+    const before = cards.map(card => card.getBoundingClientRect());
+    cards.forEach(card => card.getAnimations().forEach(animation => animation.cancel()));
+    update();
+    const after = cards.map(card => card.getBoundingClientRect());
+    cards.forEach((card, i) => {
+      const from = before[i], to = after[i];
+      if (!to.width || !to.height) return;
+      card.animate([
+        { transformOrigin: 'top left',
+          transform: 'translate(' + (from.x - to.x) + 'px,' + (from.y - to.y) +
+            'px) scale(' + (from.width / to.width) + ',' + (from.height / to.height) + ')' },
+        { transformOrigin: 'top left', transform: 'none' }
+      ], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    });
   };
 
   let saved = '';
   try { saved = localStorage.getItem('splitbill-group-layout') || ''; } catch (_) { /* Storage may be disabled. */ }
   if (/^[1-4]$/.test(saved)) setLayout(saved);
   choices.forEach(button => button.addEventListener('click', () => setLayout(button.dataset.layoutChoice)));
+})();
+
+// Lightweight press feedback and navigation state.
+(function () {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.top nav a[href]').forEach(link => {
+    const target = new URL(link.href, location.href);
+    if (target.origin === location.origin && target.pathname === location.pathname) {
+      link.setAttribute('aria-current', 'page');
+    }
+  });
+  document.addEventListener('click', event => {
+    const control = event.target.closest('.btn, button');
+    if (!control || control.disabled || reducedMotion.matches) return;
+    const bounds = control.getBoundingClientRect();
+    const size = Math.max(bounds.width, bounds.height) * 2;
+    const wave = document.createElement('span');
+    wave.className = 'press-wave';
+    wave.setAttribute('aria-hidden', 'true');
+    const x = event.detail ? event.clientX - bounds.left : bounds.width / 2;
+    const y = event.detail ? event.clientY - bounds.top : bounds.height / 2;
+    Object.assign(wave.style, {
+      width: size + 'px', height: size + 'px',
+      left: (x - size / 2) + 'px', top: (y - size / 2) + 'px'
+    });
+    control.querySelectorAll('.press-wave').forEach(old => old.remove());
+    control.appendChild(wave);
+    wave.addEventListener('animationend', () => wave.remove(), { once: true });
+    setTimeout(() => wave.remove(), 700);
+  });
+  // Browsers without cross-document view transitions still animate page entry.
+  if (!window.CSS || !CSS.supports('view-transition-name', 'page-content')) {
+    document.documentElement.classList.add('motion-fallback');
+  }
 })();
