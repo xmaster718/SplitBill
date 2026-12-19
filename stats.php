@@ -73,14 +73,14 @@ render_header('Статистика', $u);
 <h2>Когда и сколько</h2>
 <div class="card">
   <div class="legend">
-    <span><i style="background:#8f7df0"></i>Моя доля</span>
-    <span><i style="background:#7fd1ae"></i>Заплатил(а)</span>
-    <span><i style="background:#ffd36b"></i>Получил(а) переводами</span>
+    <span><i style="background:#a66578"></i>Моя доля</span>
+    <span><i style="background:#8ca68c"></i>Заплатил(а)</span>
+    <span><i style="background:#c6a565"></i>Получил(а) переводами</span>
   </div>
   <div class="scroll"><div class="chart-wrap"><?= chart_bars($labels, [
-      ['name' => 'Моя доля', 'color' => '#8f7df0', 'values' => $d['series']['share']],
-      ['name' => 'Заплатил(а)', 'color' => '#7fd1ae', 'values' => $d['series']['paid']],
-      ['name' => 'Получил(а)', 'color' => '#ffd36b', 'values' => $d['series']['received']],
+      ['name' => 'Моя доля', 'color' => '#a66578', 'values' => $d['series']['share']],
+      ['name' => 'Заплатил(а)', 'color' => '#8ca68c', 'values' => $d['series']['paid']],
+      ['name' => 'Получил(а)', 'color' => '#c6a565', 'values' => $d['series']['received']],
   ], $cur) ?></div></div>
   <p class="hint">По <?= $d['bucket'] === 'day' ? 'дням' : 'месяцам' ?>. Наведите на столбец — увидите точную сумму.</p>
 </div>

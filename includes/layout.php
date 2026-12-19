@@ -13,7 +13,7 @@ function render_header(string $title, ?array $user = null): void
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($title) ?> — SplitBill</title>
-<meta name="theme-color" content="#5b4bc4">
+<meta name="theme-color" content="#f5eee5">
 <link rel="icon" type="image/svg+xml" href="<?= e(url('assets/favicon.svg')) ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
